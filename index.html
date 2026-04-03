@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Cell Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar hidden" id="navbar">
+        <div class="nav-brand">🏢 Placement Cell</div>
+
+        <ul class="nav-links" id="nav-links">
+            <!-- Dynamic -->
+        </ul>
+
+        <button class="btn btn-outline" id="logout-btn">Logout</button>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- ================= LOGIN ================= -->
+        <section id="login-section" class="active">
+            <div class="login-card">
+                <h2>Welcome Back</h2>
+                <p>Login to Placement Cell Management System</p>
+
+                <form id="login-form">
+
+                    <div class="form-group">
+                        <label for="role">Select Role</label>
+                        <select id="role" required>
+                            <option value="student">Student</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================= STUDENT DASHBOARD ================= -->
+        <section id="student-dashboard" class="hidden">
+            <div class="header-section">
+                <h2>Student Dashboard</h2>
+
+                <div class="profile-summary card">
+                    <h3 id="student-name">Name</h3>
+                    <p id="student-dept">Department</p>
+                    <div class="skills-tags" id="student-skills"></div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h3>Recommended Companies</h3>
+                <div class="card-grid" id="student-companies-list"></div>
+            </div>
+        </section>
+
+        <!-- ================= ADMIN DASHBOARD ================= -->
+        <section id="admin-dashboard" class="hidden">
+
+            <div class="header-section">
+                <h2>Admin Dashboard</h2>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <!-- Add Company -->
+                <div class="add-company-section card">
+                    <h3>Add New Company</h3>
+
+                    <form id="add-company-form">
+
+                        <div class="form-group">
+                            <label>Company Name</label>
+                            <input type="text" id="new-company-name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Role</label>
+                            <input type="text" id="new-company-role" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Eligibility (CGPA)</label>
+                            <input type="number" step="0.1" id="new-company-eligibility" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Package (LPA)</label>
+                            <input type="number" step="0.1" id="new-company-package" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Add Company
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Student List -->
+                <div class="students-list-section card">
+                    <h3>Registered Students</h3>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>CGPA</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="admin-students-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Manage Applications -->
+            <div class="manage-applications-section card" style="margin-top: 1.5rem;">
+                <h3>Manage Applications</h3>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Company Name</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="admin-applications-list"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================= COMPANY LIST ================= -->
+        <section id="company-list-section" class="hidden">
+
+            <div class="header-section">
+                <h2>All Companies</h2>
+
+                <!-- 🔍 SEARCH + FILTER -->
+                <div style="display:flex; gap:1rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+
+                    <input type="text" id="search-input" placeholder="Search company..."
+                        style="padding:0.6rem; border-radius:8px; border:1px solid #ccc; width:200px;">
+
+                    <input type="number" id="cgpa-filter" placeholder="Min CGPA"
+                        style="padding:0.6rem; border-radius:8px; border:1px solid #ccc; width:150px;">
+
+                    <button class="btn btn-primary" onclick="applyFilters()">
+                        Apply
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="card-grid" id="all-companies-grid"></div>
+
+        </section>
+
+        <!-- ================= STATUS ================= -->
+        <section id="placement-status-section" class="hidden">
+
+            <div class="header-section">
+                <h2>My Placement Status</h2>
+            </div>
+
+            <div class="card" id="my-status-card"></div>
+
+        </section>
+
+    </main>
+
+    <!-- Firebase Script -->
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>
